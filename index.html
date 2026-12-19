@@ -1,0 +1,549 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Jai Agrawal — Full-Stack Developer at Whinta.">
+  <meta name="theme-color" content="#14181A">
+  <title>Jai Agrawal · Full-Stack Developer</title>
+  <script>
+    (() => {
+      let theme = '';
+      try {
+        theme = localStorage.getItem('jai-profile-theme') || '';
+      } catch (error) {
+        theme = '';
+      }
+      if (theme !== 'light' && theme !== 'dark') {
+        theme = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      }
+      document.documentElement.dataset.theme = theme;
+      document.querySelector('meta[name="theme-color"]').setAttribute('content', theme === 'light' ? '#F4EFE6' : '#14181A');
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500..700&family=Inter:wght@400;500;600;700&display=swap">
+  <!-- JetBrains Mono, subset to just the avatar glyphs via &text= (the default Latin subsets leave out box-drawing) -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&text=%E2%95%AD%E2%94%80%E2%95%AE%E2%94%82%E2%97%95%E2%80%BF%E2%95%B0%E2%94%AC%E2%95%AF%3C/%3E&display=swap">
+  <style>
+    /* ---------- Color system ----------
+       Spec values are used as given. Where a spec color is too light for small
+       text (WCAG AA 4.5:1), a "-text" variant of the same hue is used for text,
+       and the spec value is kept for non-text uses (rings, borders, washes). */
+    :root,
+    [data-theme="dark"] {
+      color-scheme: dark;
+      /* Ink */
+      --color-page: #14181A;
+      --color-card: #1C2124;
+      --color-border: #2C3337;
+      --color-surface: #14181A;            /* resting fill for buttons inside the card */
+      --color-text: #EDE6DA;               /* paper white */
+      --color-text-muted: #A9B1AF;
+      --color-subtle: #6F7A79;             /* spec subtle: decorative only (3.66:1 on card) */
+      --color-text-subtle: #7F8B8A;        /* subtle, lifted to pass AA for text */
+      --color-accent: #E08A5B;             /* softer terracotta */
+      --color-accent-text: #E08A5B;
+      --color-accent-tint: rgba(224, 138, 91, 0.10);
+      --color-sage: #8FB09A;
+      --color-sage-text: #8FB09A;
+      --color-sage-tint: rgba(143, 176, 154, 0.14);
+      --color-sage-border: rgba(143, 176, 154, 0.32);
+      --color-shadow: rgba(0, 0, 0, 0.28);
+      --color-dot: rgba(237, 230, 218, 0.07);
+      --grain-opacity: 0.035;
+      --grain-blend: screen;
+      --wash-opacity: 0.06;
+    }
+
+    [data-theme="light"] {
+      color-scheme: light;
+      /* Paper */
+      --color-page: #F4EFE6;               /* warm paper */
+      --color-card: #FBF8F2;
+      --color-border: #E4DCCD;
+      --color-surface: #F4EFE6;
+      --color-text: #1F2A2E;               /* deep ink */
+      --color-text-muted: #5C6B6E;
+      --color-subtle: #8A9597;             /* spec subtle: decorative only (2.90:1 on card) */
+      --color-text-subtle: #636D6F;        /* subtle, darkened to pass AA for text */
+      --color-accent: #C2562E;             /* terracotta: focus rings, highlights, wash */
+      --color-accent-text: #B04E2A;        /* terracotta for small text (spec is 3.93:1 on page) */
+      --color-accent-tint: rgba(194, 86, 46, 0.08);
+      --color-sage: #6F8F7A;
+      --color-sage-text: #546C5C;          /* sage for chip text (spec is 3.37:1 on card) */
+      --color-sage-tint: rgba(111, 143, 122, 0.14);
+      --color-sage-border: rgba(111, 143, 122, 0.38);
+      --color-shadow: rgba(74, 56, 32, 0.07);
+      --color-dot: rgba(31, 42, 46, 0.09);
+      --grain-opacity: 0.06;
+      --grain-blend: multiply;
+      --wash-opacity: 0.06;
+    }
+
+    :root {
+      --shadow-card: 0 1px 2px var(--color-shadow), 0 10px 28px var(--color-shadow);
+      --radius-card: 22px;
+      --font-display: "Fraunces", ui-serif, Georgia, "Times New Roman", serif;
+      --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+      --font-body: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --transition: 220ms ease;
+      --theme-duration: 300ms;
+      --theme-transition: background-color var(--theme-duration) ease, color var(--theme-duration) ease, border-color var(--theme-duration) ease, box-shadow var(--theme-duration) ease;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    .skip-link { position: fixed; top: -4rem; left: 1rem; z-index: 10; padding: 0.7rem 1rem; border: 1px solid var(--color-border); border-radius: 0.75rem; color: var(--color-text); background: var(--color-card); box-shadow: var(--shadow-card); font-weight: 700; text-decoration: none; transition: top var(--transition); }
+    .skip-link:focus-visible { top: 1rem; outline: 3px solid var(--color-accent); outline-offset: 3px; }
+
+    html, body { min-height: 100%; }
+
+    body {
+      margin: 0;
+      display: grid;
+      place-items: center;
+      min-width: 0;
+      width: 100%;
+      min-height: 100svh;
+      overflow-x: hidden;
+      padding: 24px;
+      font-family: var(--font-body);
+      color: var(--color-text);
+      background-color: var(--color-page);
+      transition: var(--theme-transition);
+    }
+
+    .scene {
+      position: relative;
+      display: grid;
+      place-items: center;
+      width: min(100%, 680px);
+      min-height: min(720px, calc(100svh - 48px));
+      isolation: isolate;
+    }
+
+    /* Fine dotted grid */
+    .scene::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -3;
+      pointer-events: none;
+      background-image: radial-gradient(var(--color-dot) 1px, transparent 1.4px);
+      background-size: 22px 22px;
+      background-position: center;
+    }
+
+    /* Faint paper grain */
+    .scene::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      opacity: var(--grain-opacity);
+      mix-blend-mode: var(--grain-blend);
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* One slow, barely visible accent wash behind the card */
+    .wash {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      z-index: -2;
+      width: min(120vmax, 1100px);
+      aspect-ratio: 1;
+      pointer-events: none;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--color-accent) 0%, transparent 62%);
+      opacity: var(--wash-opacity);
+      transform: translate(-50%, -50%);
+      animation: wash-breathe 36s ease-in-out infinite alternate;
+    }
+    @keyframes wash-breathe {
+      from { transform: translate(-52%, -50%) scale(1); }
+      to { transform: translate(-48%, -52%) scale(1.08); }
+    }
+
+    .profile-card {
+      position: relative;
+      z-index: 0;
+      width: 100%;
+      --tilt-x: 0deg;
+      --tilt-y: 0deg;
+      padding: clamp(28px, 6vw, 54px);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-card);
+      background-color: var(--color-card);
+      box-shadow: var(--shadow-card);
+      transform: perspective(1200px) rotateX(var(--tilt-y)) rotateY(var(--tilt-x));
+      transition: transform 220ms cubic-bezier(.2,.8,.2,1), var(--theme-transition);
+    }
+
+    .motion-item {
+      --entrance-order: 0;
+      animation: rise-in 600ms cubic-bezier(.2,.8,.2,1) both;
+      animation-delay: calc(var(--entrance-order) * 60ms);
+    }
+
+    @keyframes rise-in {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .toolbar { display: flex; justify-content: flex-end; margin-bottom: 18px; }
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 38px;
+      padding: 8px 12px;
+      border: 1px solid var(--color-border);
+      border-radius: 999px;
+      color: var(--color-text-muted);
+      background-color: var(--color-surface);
+      font: inherit;
+      font-size: 0.78rem;
+      cursor: pointer;
+      transition: transform var(--transition), var(--theme-transition);
+    }
+    .theme-toggle:hover { color: var(--color-accent-text); border-color: var(--color-accent); background-color: var(--color-accent-tint); transform: translateY(-2px); }
+    .theme-toggle:focus-visible, .social-link:focus-visible, .action-button:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 4px; }
+    .theme-icon { width: 16px; height: 16px; flex: 0 0 auto; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.7; }
+    .theme-icon[hidden] { display: none; } /* the browser's [hidden] rule covers HTML elements, not inline SVG */
+    .theme-toggle, .social-link, .action-button, .skip-link { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+
+    .identity { display: flex; align-items: center; gap: 20px; }
+    /* Text-character avatar.
+       Alignment: JetBrains Mono has no glyph for ◕ or ‿, so those fall back to
+       another font with a different advance width. To keep every column straight
+       in Chrome, Safari and Firefox, each character gets its own fixed 1ch grid
+       cell, centered with flexbox (a wider fallback glyph spreads evenly to both
+       sides). Rows are a fixed 1.15em, shorter than the box-drawing glyphs, so │
+       and the corners overlap slightly and join with no gaps. Ligatures are off,
+       or JetBrains Mono would merge "</>" into a single glyph. */
+    .avatar {
+      --avatar-size: 88px;
+      flex: 0 0 auto;
+      display: grid;
+      place-items: center;
+      width: var(--avatar-size);
+      height: var(--avatar-size);
+      border-radius: 18px;
+      background-color: var(--color-border);
+      transition: var(--theme-transition);
+    }
+    .avatar-art {
+      margin: 0;
+      color: var(--color-accent-text);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 1.15;
+      letter-spacing: 0;
+      font-kerning: none;
+      font-variant-ligatures: none;
+      font-feature-settings: "liga" 0, "calt" 0;
+      font-synthesis: none;
+      white-space: pre;
+      -webkit-font-smoothing: antialiased;
+      transition: color var(--theme-duration) ease;
+      cursor: default;
+      user-select: none;
+    }
+    .avatar-art.is-cells { display: grid; grid-template-columns: repeat(7, 1ch); grid-auto-rows: 1.15em; }
+    .avatar-art .c { display: flex; justify-content: center; align-items: center; overflow: visible; }
+    .avatar-art .c.is-hidden { visibility: hidden; }
+
+    .eyebrow, .role, .role strong, .bio, .skills-label, .links-label, .toast, .location, .divider { transition: var(--theme-transition), opacity var(--transition); }
+    .eyebrow { margin: 0 0 8px; color: var(--color-accent-text); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; }
+    h1 { margin: 0; font-family: var(--font-display); font-size: clamp(2.1rem, 7vw, 3.5rem); font-weight: 600; font-variation-settings: "opsz" 144; line-height: 1; letter-spacing: -0.035em; }
+    .role { margin: 10px 0 0; color: var(--color-text-muted); font-size: 1rem; }
+    .role strong { color: var(--color-text); font-weight: 600; }
+    .bio { max-width: 48ch; margin: 34px 0 30px; color: var(--color-text-muted); font-size: 1.06rem; line-height: 1.65; }
+    .skills-label { margin: 0 0 12px; color: var(--color-text-subtle); font-size: 0.73rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; }
+    .skills { display: flex; flex-wrap: wrap; gap: 9px; margin-bottom: 31px; }
+    .skill-chip { padding: 7px 12px; border: 1px solid var(--color-sage-border); border-radius: 999px; color: var(--color-sage-text); background-color: var(--color-sage-tint); font-size: 0.82rem; font-weight: 600; transition: var(--theme-transition); }
+    .divider { height: 1px; margin-bottom: 20px; background-color: var(--color-border); }
+    .links-label { margin: 0 0 14px; color: var(--color-text-subtle); font-size: 0.73rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; }
+    .links { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .social-link, .action-button { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 10px 12px; border: 1px solid var(--color-border); border-radius: 12px; color: var(--color-text-muted); background-color: var(--color-surface); font: inherit; font-size: 0.88rem; font-weight: 600; text-decoration: none; cursor: pointer; transition: transform var(--transition), var(--theme-transition); }
+    .social-link:hover, .action-button:hover { transform: translateY(-2px); color: var(--color-accent-text); border-color: var(--color-accent); background-color: var(--color-accent-tint); }
+    .social-link svg, .action-button svg { width: 17px; height: 17px; fill: currentColor; }
+    .actions { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 10px; }
+    .toast { min-height: 1.25em; margin: 12px 0 -4px; color: var(--color-accent-text); font-size: 0.78rem; font-weight: 600; text-align: center; opacity: 0; }
+    .toast.is-visible { opacity: 1; }
+    .location { margin: 28px 0 0; color: var(--color-text-subtle); font-size: 0.78rem; text-align: center; }
+
+    @media (hover: hover) and (pointer: fine) {
+      .profile-card { will-change: transform; }
+    }
+
+    @media (max-width: 520px) {
+      body { padding: 14px; }
+      .scene { min-height: calc(100svh - 28px); }
+      .profile-card { padding: 24px 20px 22px; border-radius: 18px; }
+      .identity { align-items: flex-start; flex-direction: column; gap: 18px; }
+      .avatar { --avatar-size: 72px; border-radius: 15px; }
+      .avatar-art { font-size: 10px; }
+      .bio { margin: 28px 0 26px; font-size: 0.98rem; }
+      .skills { margin-bottom: 26px; }
+      .links { grid-template-columns: 1fr; }
+      .social-link { justify-content: flex-start; padding-left: 16px; }
+      .actions { grid-template-columns: 1fr; }
+      .action-button { justify-content: flex-start; padding-left: 16px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .motion-item { opacity: 1; transform: none; }
+      .profile-card { transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="scene">
+    <div class="wash" aria-hidden="true"></div>
+    <a class="skip-link" href="#profile-card">Skip to profile</a>
+    <article class="profile-card" id="profile-card" aria-labelledby="profile-name">
+      <div class="toolbar">
+        <button class="theme-toggle" type="button" aria-label="Light mode" aria-pressed="false">
+          <svg class="theme-icon theme-icon-sun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+          <svg class="theme-icon theme-icon-moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.5 14.4A8.6 8.6 0 0 1 9.6 3.5 8.6 8.6 0 1 0 20.5 14.4Z"/></svg>
+          <span class="theme-label">Light mode</span>
+        </button>
+      </div>
+      <header class="identity">
+        <div class="avatar motion-item" style="--entrance-order: 0">
+          <pre class="avatar-art" id="avatar-art" role="img" aria-label="Jai Agrawal avatar">╭─────╮
+│ ◕ ◕ │
+│  ‿  │
+╰──┬──╯
+  &lt;/&gt;  </pre>
+        </div>
+        <div>
+          <p class="eyebrow">Hello, I’m</p>
+          <h1 id="profile-name" class="motion-item" style="--entrance-order: 1">Jai Agrawal</h1>
+          <p class="role motion-item" style="--entrance-order: 2">Full-Stack Developer <span aria-hidden="true">·</span> <strong>Whinta</strong></p>
+        </div>
+      </header>
+      <p class="bio motion-item" style="--entrance-order: 3">I turn thoughtful ideas into fast, friendly products — from the first pixel to the final API response.</p>
+      <p class="skills-label motion-item" style="--entrance-order: 4">A few things I work with</p>
+      <div class="skills motion-item" style="--entrance-order: 4" aria-label="Technical skills">
+        <span class="skill-chip">React &amp; TypeScript</span>
+        <span class="skill-chip">Node.js APIs</span>
+        <span class="skill-chip">MySQL</span>
+      </div>
+      <div class="divider" aria-hidden="true"></div>
+      <p class="links-label">Find me around the web</p>
+      <nav class="links motion-item" style="--entrance-order: 5" aria-label="Social links">
+        <a class="social-link" href="https://github.com/" target="_blank" rel="noreferrer" aria-label="Jai Agrawal on GitHub">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.24c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.33-1.76-1.33-1.76-1.09-.75.08-.74.08-.74 1.2.08 1.84 1.23 1.84 1.23 1.07 1.83 2.8 1.3 3.49.99.11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.34-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.17 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.65.24 2.87.12 3.17.77.84 1.24 1.91 1.24 3.22 0 4.6-2.8 5.62-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.69.83.58A12 12 0 0 0 12 .5Z"/></svg>
+          GitHub
+        </a>
+        <a class="social-link" href="https://www.linkedin.com/" target="_blank" rel="noreferrer" aria-label="Jai Agrawal on LinkedIn">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V8.98h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.3ZM5.32 7.42a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14ZM3.54 20.45H7.1V8.98H3.54v11.47Z"/></svg>
+          LinkedIn
+        </a>
+        <a class="social-link" href="mailto:jai@whinta.com" aria-label="Email Jai Agrawal">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12c0 1.1.9 2 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Zm0 4-8 5-8-5V6l8 5 8-5v2Z"/></svg>
+          Email
+        </a>
+      </nav>
+      <div class="actions" aria-label="Contact actions">
+        <button class="action-button" type="button" id="copy-email">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>
+          Copy email
+        </button>
+        <button class="action-button" type="button" id="save-contact">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v11m0 0 4-4m-4 4-4-4M5 17v2a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-2"/></svg>
+          Save contact
+        </button>
+      </div>
+      <p class="toast" id="copy-toast" role="status" aria-live="polite" aria-atomic="true"></p>
+      <p class="location">Building from anywhere · India</p>
+    </article>
+  </main>
+  <script>
+    const toggle = document.querySelector('.theme-toggle');
+    const themeLabel = toggle.querySelector('.theme-label');
+    const sunIcon = toggle.querySelector('.theme-icon-sun');
+    const moonIcon = toggle.querySelector('.theme-icon-moon');
+    const profileCard = document.querySelector('.profile-card');
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+    const updateThemeControl = (theme) => {
+      const isLight = theme === 'light';
+      themeLabel.textContent = isLight ? 'Dark mode' : 'Light mode';
+      toggle.setAttribute('aria-label', isLight ? 'Dark mode' : 'Light mode');
+      toggle.setAttribute('aria-pressed', String(isLight));
+      // SVG elements have no .hidden property, so toggle the attribute itself.
+      // Icon and label both name the theme the button switches to.
+      sunIcon.toggleAttribute('hidden', isLight);
+      moonIcon.toggleAttribute('hidden', !isLight);
+    };
+
+    updateThemeControl(document.documentElement.dataset.theme);
+
+    const applyTheme = (nextTheme) => {
+      document.documentElement.dataset.theme = nextTheme;
+      document.querySelector('meta[name="theme-color"]').setAttribute('content', nextTheme === 'light' ? '#F4EFE6' : '#14181A');
+      try {
+        localStorage.setItem('jai-profile-theme', nextTheme);
+      } catch (error) {
+        // Theme still applies for the current visit when storage is unavailable.
+      }
+      updateThemeControl(nextTheme);
+    };
+
+    toggle.addEventListener('click', () => {
+      const nextTheme = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+      // Colors cross-fade through the 300ms CSS transitions on each element.
+      applyTheme(nextTheme);
+    });
+
+    if (finePointer && !reduceMotion) {
+      profileCard.addEventListener('pointermove', (event) => {
+        const rect = profileCard.getBoundingClientRect();
+        const x = (event.clientX - rect.left) / rect.width;
+        const y = (event.clientY - rect.top) / rect.height;
+        profileCard.style.setProperty('--tilt-x', `${(x - 0.5) * 12}deg`);
+        profileCard.style.setProperty('--tilt-y', `${(0.5 - y) * 12}deg`);
+      });
+      profileCard.addEventListener('pointerleave', () => {
+        profileCard.style.setProperty('--tilt-x', '0deg');
+        profileCard.style.setProperty('--tilt-y', '0deg');
+      });
+    }
+
+    // ---------- Text-character avatar ----------
+    // The <pre> holds the plain art so it still shows without JavaScript; here
+    // it is rebuilt as one grid cell per character for exact alignment.
+    const avatarArt = document.querySelector('#avatar-art');
+    const AVATAR_ROWS = ['╭─────╮', '│ ◕ ◕ │', '│  ‿  │', '╰──┬──╯', '  </>  '];
+    const EYE_OPEN = '◕';
+    const EYE_SHUT = '─';
+    const cells = AVATAR_ROWS.map((row) => Array.from(row).map((char) => {
+      const cell = document.createElement('span');
+      cell.className = 'c';
+      cell.textContent = char;
+      return cell;
+    }));
+    avatarArt.replaceChildren(...cells.flat());
+    avatarArt.classList.add('is-cells');
+
+    const leftEye = cells[1][2];
+    const rightEye = cells[1][4];
+    let isBlinking = false;
+    let isWinking = false;
+    const renderEyes = () => {
+      leftEye.textContent = isBlinking ? EYE_SHUT : EYE_OPEN;
+      rightEye.textContent = isBlinking || isWinking ? EYE_SHUT : EYE_OPEN;
+    };
+
+    // Wink on hover: ◕ ‿ ─
+    avatarArt.addEventListener('pointerenter', () => { isWinking = true; renderEyes(); });
+    avatarArt.addEventListener('pointerleave', () => { isWinking = false; renderEyes(); });
+
+    // Blink every few seconds (150ms closed), skipped under reduced motion.
+    if (!reduceMotion) {
+      const scheduleBlink = () => {
+        window.setTimeout(() => {
+          isBlinking = true;
+          renderEyes();
+          window.setTimeout(() => {
+            isBlinking = false;
+            renderEyes();
+            scheduleBlink();
+          }, 150);
+        }, 2800 + Math.random() * 2700);
+      };
+      scheduleBlink();
+    }
+
+    // Type the "</>" line in once, after the entrance animation settles.
+    const codeCells = cells[4].filter((cell) => cell.textContent.trim() !== '');
+    if (!reduceMotion) {
+      codeCells.forEach((cell) => cell.classList.add('is-hidden'));
+      codeCells.forEach((cell, index) => {
+        window.setTimeout(() => cell.classList.remove('is-hidden'), 700 + index * 140);
+      });
+    }
+
+    const email = 'jai@whinta.com';
+    const copyButton = document.querySelector('#copy-email');
+    const saveButton = document.querySelector('#save-contact');
+    const toast = document.querySelector('#copy-toast');
+    let toastTimer;
+
+    const showToast = (message) => {
+      window.clearTimeout(toastTimer);
+      toast.textContent = message;
+      toast.classList.add('is-visible');
+      toastTimer = window.setTimeout(() => {
+        toast.classList.remove('is-visible');
+        toast.textContent = '';
+      }, 2600);
+    };
+
+    const fallbackCopy = (text) => {
+      const textArea = document.createElement('textarea');
+      textArea.value = text;
+      textArea.setAttribute('readonly', '');
+      textArea.style.position = 'fixed';
+      textArea.style.opacity = '0';
+      document.body.appendChild(textArea);
+      textArea.select();
+      textArea.setSelectionRange(0, textArea.value.length);
+      let copied = false;
+      try {
+        copied = document.execCommand('copy');
+      } catch (error) {
+        copied = false;
+      }
+      textArea.remove();
+      return copied;
+    };
+
+    copyButton.addEventListener('click', async () => {
+      let copied = false;
+      if (navigator.clipboard && window.isSecureContext) {
+        try {
+          await navigator.clipboard.writeText(email);
+          copied = true;
+        } catch (error) {
+          copied = false;
+        }
+      }
+      if (!copied) copied = fallbackCopy(email);
+      showToast(copied ? 'Email copied' : 'Copy unavailable — jai@whinta.com');
+    });
+
+    saveButton.addEventListener('click', () => {
+      const vCard = [
+        'BEGIN:VCARD',
+        'VERSION:3.0',
+        'FN:Jai Agrawal',
+        'N:Agrawal;Jai;;;',
+        'TITLE:Full-Stack Developer',
+        'ORG:Whinta',
+        `EMAIL;TYPE=INTERNET:${email}`,
+        'END:VCARD'
+      ].join('\r\n');
+      const file = new Blob([vCard], { type: 'text/vcard;charset=utf-8' });
+      const url = URL.createObjectURL(file);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'jai-agrawal.vcf';
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+    });
+  </script>
+</body>
+</html>
